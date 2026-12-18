@@ -36,4 +36,37 @@ print(f"\nNumber of duplicates: {messy.duplicated()}")
 
 
 # === Clean Data === 
-# 1. 
+
+# convert sales to numeric
+messy["sales"] = pd.to_numeric(messy["sales"], errors="coerce") 
+
+# convert date to datetime
+messy["date"] = pd.to_datetime(messy["date"], errors="coerce") 
+
+# Fix whitespace in names
+messy["product"] = messy["product"].str.strip()
+
+# Handle Missing values
+messy = messy.dropna(subset=["product"])
+messy["product"] = messy["product"].fillna("Unkown") 
+
+# Fix invalid values 
+messy.loc[messy["sales"] < 0, "sales"] = pd.NA 
+
+# Standardize Region
+messy["region"] = messy["region"].str.strip().str.title() 
+
+header("Clean Data") 
+print(messy)
+
+header("Shape and Types")
+print(messy.shape) 
+print(messy.dtypes)
+
+header("Describe")
+print(messy.describe())
+
+header("Info") 
+messy.info() 
+print(messy.isna().sum())
+print(f"\nNumber of duplicates: {messy.duplicated()}")  
