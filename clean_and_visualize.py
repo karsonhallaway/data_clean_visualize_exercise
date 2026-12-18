@@ -12,6 +12,7 @@ messy = pd.DataFrame({
                "West", "east", "North", "South", "West"],
 })
 
+# === Inspect Data ===
 def header(title):
     print("")
     print("-"*40)
@@ -29,4 +30,10 @@ header("Describe")
 print(messy.describe())
 
 header("Info") 
-print(messy.info()) 
+messy.info() 
+print(messy.isna().sum())
+print(f"\nNumber of duplicates: {messy.duplicated()}")  
+
+
+# === Clean Data === 
+# 1. 
