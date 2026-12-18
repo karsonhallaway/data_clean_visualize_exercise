@@ -11,3 +11,22 @@ messy = pd.DataFrame({
     "region": ["North", "South", "north", "East", "South",
                "West", "east", "North", "South", "West"],
 })
+
+def header(title):
+    print("")
+    print("-"*40)
+    print(title.center(40))
+    print("-"*40)
+
+header("Raw Data") 
+print(messy)
+
+header("Shape & Types")
+print(messy.shape)
+print(messy.dtypes)
+
+header("Describe")
+print(messy.describe())
+
+header("Info") 
+print(messy.info()) 
