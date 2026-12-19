@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 
 messy = pd.DataFrame({
     "product": ["Widget A", "Widget B", "widget a", "Widget C", "Widget B",
@@ -36,12 +37,12 @@ print(f"\nNumber of duplicates: {messy.duplicated()}")
 
 
 # === Clean Data === 
-
 # convert sales to numeric
 messy["sales"] = pd.to_numeric(messy["sales"], errors="coerce") 
 
 # convert date to datetime
 messy["date"] = pd.to_datetime(messy["date"], errors="coerce") 
+
 
 # Fix whitespace in names
 messy["product"] = messy["product"].str.strip()
@@ -57,7 +58,7 @@ messy.loc[messy["sales"] < 0, "sales"] = pd.NA
 messy["region"] = messy["region"].str.strip().str.title() 
 
 header("Clean Data") 
-print(messy)
+print(messy.assign(date=messy["date"].dt.strftime("%b %d, %Y"))) # Jan 01, 2025
 
 header("Shape and Types")
 print(messy.shape) 
@@ -70,3 +71,33 @@ header("Info")
 messy.info() 
 print(messy.isna().sum())
 print(f"\nNumber of duplicates: {messy.duplicated()}")  
+
+# === Visualize Data === 
+fig, axes = plt.subplots(1, 3, figsize=(15, 5)) # 1 row, 3 columns 
+
+# Total sales by product (bar)
+axes[0].bar(messy["product"], messy["sales"], color="steelblue")
+axes[0].set_title("Sales by Product")
+axes[0].set_xlabel("Product")
+axes[0].set_ylabel("Sales")
+
+
+# Daily Trend 
+axes[1].plot(messy["date"], messy["sales"], marker="o", color="coral", linewidth=2)
+axes[1].xaxis.set_major_locator(mdates.DayLocator()) # one tick per day
+axes[1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d")) # Jan 01
+axes[1].set_title("Daily Sales Trend")
+axes[1].set_xlabel("Date")
+axes[1].set_ylabel("Sales ($)")
+axes[1].grid(True, alpha=0.5) 
+ 
+
+# Distributions
+axes[2].hist(messy["sales"], bins=6, color="coral")
+axes[2].set_title("Distribution by Sales")
+axes[2].set_xlabel("Sales ($)")
+axes[2].set_ylabel("Product Count")
+
+plt.tight_layout()
+plt.savefig("./images/data_visualizations.png")
+plt.show()
