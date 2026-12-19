@@ -93,7 +93,7 @@ daily = messy.groupby("date")["sales"].sum(min_count=1)
 axes[1].plot(daily.index, daily.values, marker="o", color="coral", linewidth=2) 
 axes[1].xaxis.set_major_locator(mdates.DayLocator()) # one tick per day
 axes[1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d")) # Jan 01
-axes[1].set_title("Daily Sales Trend (excludes invalid entries, Jan 4 -5)")
+axes[1].set_title("Daily Sales Trend (excludes Jan 4 -5)")
 axes[1].set_xlabel("Date")
 axes[1].set_ylabel("Sales ($)")
 axes[1].grid(True, alpha=0.5) 
