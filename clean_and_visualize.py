@@ -83,7 +83,8 @@ axes[0].set_ylabel("Sales")
 
 
 # Daily Trend 
-axes[1].plot(messy["date"], messy["sales"], marker="o", color="coral", linewidth=2)
+daily = messy.groupby("date")["sales"].sum()
+axes[1].plot(daily.index, daily.values, marker="o", color="coral", linewidth=2) 
 axes[1].xaxis.set_major_locator(mdates.DayLocator()) # one tick per day
 axes[1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d")) # Jan 01
 axes[1].set_title("Daily Sales Trend")
